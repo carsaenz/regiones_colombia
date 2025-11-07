@@ -1,0 +1,421 @@
+/* Estilos Generales y Navbar */
+.App {
+  background-color: var(--light-bg-color);
+}
+
+.navbar.bg-dark {
+  background-color: var(--primary-color) !important;
+  border-bottom: 2px solid var(--accent-color);
+}
+
+.navbar-brand {
+  font-weight: bold;
+  color: var(--accent-color) !important;
+}
+
+.nav-link {
+  color: var(--text-color) !important;
+  margin: 0 5px;
+  border-radius: var(--border-radius);
+  transition: background-color 0.3s ease;
+}
+
+.nav-link:hover {
+  background-color: var(--secondary-color);
+}
+
+.nav-link.active {
+  font-weight: bold;
+  background-color: var(--secondary-color);
+  border-bottom: 2px solid var(--accent-color);
+}
+
+.btn-outline-light {
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+  transition: all 0.3s ease;
+}
+
+.btn-outline-light:hover {
+  background-color: var(--accent-color);
+  color: var(--primary-color);
+}
+
+/* Contenido Principal y Tarjetas */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--title-color);
+}
+
+p, .lead {
+  color: var(--paragraph-color);
+}
+
+.card {
+  border: none;
+  border-radius: var(--border-radius);
+  box-shadow: var(--card-shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-top: 4px solid transparent;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 25px rgba(0,0,0,0.15), 0 8px 10px rgba(0,0,0,0.2);
+}
+
+.card-header {
+  background-color: var(--primary-color);
+  color: var(--text-color);
+  font-weight: 700;
+  border-top-left-radius: var(--border-radius);
+  border-top-right-radius: var(--border-radius);
+}
+
+.company-logo {
+  max-height: 90px;
+  object-fit: contain;
+  background-color: #fff;
+  padding: 10px;
+  border-radius: 50%;
+  box-shadow: 0 0 15px rgba(0,0,0,0.2);
+  margin-bottom: 1.5rem !important;
+}
+
+/* Línea de Tiempo Mejorada */
+.timeline {
+  position: relative;
+  padding: 20px 0;
+  list-style: none;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 20px;
+  height: 100%;
+  width: 4px;
+  background: linear-gradient(to bottom, var(--primary-color), var(--accent-color));
+  border-radius: 2px;
+}
+
+.timeline-item {
+  position: relative;
+  padding-left: 70px;
+  margin-bottom: 30px;
+}
+
+.timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+.timeline-item-content {
+  position: relative;
+  background: white;
+  padding: 20px;
+  border-radius: var(--border-radius);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-left: 4px solid var(--primary-color);
+  background-size: cover;
+  background-position: center;
+  color: white;
+  overflow: hidden; /* To keep pseudo-element within bounds */
+}
+
+.company-card-body::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.3); /* Capa oscura para mejorar la legibilidad del texto */
+  z-index: 1;
+}
+
+.company-card-body > * {
+  position: relative;
+  z-index: 2;
+}
+
+.timeline-item-content:hover::before {
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.timeline-item-content.drag-over {
+  outline: 3px dashed rgba(0,123,255,0.8);
+  transform: scale(1.02);
+}
+
+.timeline-item-content > * {
+  position: relative;
+  z-index: 2;
+}
+
+.timeline-item-content:hover {
+  transform: translateX(10px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+  border-left-color: var(--accent-color);
+}
+
+.timeline-item.selected .timeline-item-content {
+  border-left-color: var(--accent-color);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+  transform: translateX(5px);
+}
+
+.timeline-item-content .tag {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 8px;
+  display: block;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.7);
+}
+
+.timeline-item-content p {
+  margin: 0;
+  color: #f0f0f0;
+  line-height: 1.6;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.7);
+}
+
+.timeline-item .circle {
+  content: '';
+  position: absolute;
+  top: 22px;
+  left: 8px;
+  width: 28px;
+  height: 28px;
+  background-color: white;
+  border: 4px solid var(--primary-color);
+  border-radius: 50%;
+  z-index: 1;
+  transition: all 0.3s ease;
+}
+
+.timeline-item.selected .circle {
+  background-color: var(--accent-color);
+  border-color: var(--accent-color);
+  transform: scale(1.1);
+}
+
+.timeline-event-details {
+  margin-top: 15px;
+  padding: 15px;
+  background-color: #f9f9f9;
+  border-radius: var(--border-radius);
+  border: 1px solid #eee;
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.timeline-event-details h6 {
+  font-weight: bold;
+  color: var(--primary-color);
+  margin-bottom: 10px;
+}
+
+/* Estilos para la tarjeta de Análisis de Impacto */
+.impact-card {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  color: white;
+  overflow: hidden;
+}
+
+.impact-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 1;
+  transition: background-color 0.3s ease;
+}
+
+.impact-card:hover::before {
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.impact-card .card-header,
+.impact-card .card-body {
+  position: relative;
+  z-index: 2;
+  background-color: transparent;
+}
+
+.impact-card .card-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.impact-card h5,
+.impact-card p {
+  color: white;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.7);
+}
+
+.impact-card hr {
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+
+/* Maps gallery and viewer styles */
+.mapas-section h2 {
+  color: var(--primary-color);
+}
+
+.map-modal-dialog .modal-content {
+  background: #fff;
+  min-height: 70vh;
+}
+
+.map-viewer {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  overflow: auto;
+}
+
+.map-marker {
+  transition: transform 0.15s ease;
+}
+.map-marker:hover {
+  transform: translateY(-3px) scale(1.03);
+}
+
+/* Ensure marker text is readable over images */
+.map-marker span {
+  box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+}
+
+@media (max-width: 768px) {
+  .map-modal-dialog .modal-content { min-height: 60vh; }
+}
+
+.leaflet-container {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Botón de selección de gráficas dentro de la tarjeta */
+.btn-graphs {
+  background: linear-gradient(90deg, var(--accent-color), var(--primary-color));
+  color: white;
+  border: none;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.12);
+}
+.btn-graphs:hover {
+  filter: brightness(0.95);
+  transform: translateY(-1px);
+}
+.btn-graphs:focus, .btn-graphs:active {
+  outline: none;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.18), 0 0 0 3px rgba(0,0,0,0.05);
+}
+
+/* Botón Empresa (selector) */
+.btn-company {
+  background: linear-gradient(90deg, #007bff, #0056b3);
+  color: white !important;
+  border: none;
+  padding-left: 0.6rem;
+  padding-right: 0.6rem;
+}
+.btn-company:hover {
+  filter: brightness(0.95);
+  transform: translateY(-1px);
+}
+.btn-company:focus {
+  box-shadow: 0 6px 12px rgba(0,86,179,0.25);
+}
+
+/* Estilos para la tarjeta de la Gráfica */
+.chart-card {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+
+.chart-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.8); /* Light overlay */
+  z-index: 1;
+}
+
+.chart-card .card-header,
+.chart-card .card-body {
+  position: relative;
+  z-index: 2;
+  background-color: transparent;
+}
+
+.chart-card .card-header {
+  color: #333;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.chart-card h5,
+.chart-card p {
+  color: #333;
+}
+
+/* Acordeón para descripción de empresa */
+.accordion-button {
+  /* Mantener foco visual limpio */
+  outline: none;
+}
+
+.accordion-button:not(.collapsed) {
+  color: var(--primary-color);
+  background-color: #f0f8ff;
+  font-weight: 700;
+}
+
+.accordion-button:focus {
+  box-shadow: 0 0 0 0.25rem rgba(255, 215, 0, 0.5);
+}
+
+.company-card-body p {
+  color: white; /* Asegurar que el texto de la descripción de la empresa sea blanco */
+  text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.8); /* Añadir sombra para más brillo */
+}
+
+.company-card-body h5 {
+  color: white; /* Poner el nombre de la empresa en blanco */
+  text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.8); /* Añadir sombra para más brillo */
+}
+
+/* Impresión */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .card, .timeline-item-content {
+    border: 1px solid #dee2e6 !important;
+    box-shadow: none !important;
+  }
+  .timeline::before, .timeline-item .circle { 
+    display: none; 
+  }
+  .timeline-item { 
+    width: 100%; 
+    left: 0 !important; 
+    padding: 10px 0;
+  }
+}

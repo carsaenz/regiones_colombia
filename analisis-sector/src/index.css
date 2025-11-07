@@ -1,0 +1,27 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+
+:root {
+  --primary-color: #63bded; /* Un azul oscuro y profundo */
+  --secondary-color: lch(44.95% 48.55 276.76); /* Un azul ligeramente más claro para fondos */
+  --accent-color: #FFD700;   /* Dorado/Amarillo para acentos y elementos importantes */
+  --text-color: #231e1e;     /* Un gris claro para texto sobre fondos oscuros */
+  --light-bg-color: #F4F4F4; /* Un gris muy claro para el fondo principal */
+  --card-bg-color: #c0f1f6;  /* Blanco para las tarjetas */
+  --card-shadow: 0 10px 20px rgba(0,0,0,0.1), 0 6px 6px rgba(0,0,0,0.15);
+  --border-radius: 8px;
+}
+
+body {
+  margin: 0;
+  font-family: 'Montserrat', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--light-bg-color);
+  color: #333;
+  font-size: 19px; /* Aumentar ligeramente el tamaño de fuente base */
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
